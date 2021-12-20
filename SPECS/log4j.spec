@@ -3,7 +3,7 @@
 
 Name:           log4j
 Version:        1.2.17
-Release:        16%{?dist}
+Release:        17%{?dist}
 Epoch:          0
 Summary:        Java logging package
 BuildArch:      noarch
@@ -24,6 +24,8 @@ Patch3:         0010-Fix-javadoc-link.patch
 Patch4:         0011-Remove-openejb.patch
 Patch5:         0012-Add-proper-bundle-symbolicname.patch
 Patch6:         0001-Backport-fix-for-CVE-2017-5645.patch
+Patch7:         0001-Add-test-case-for-JNDI-disablement.patch
+Patch8:         0002-Disable-JNDI-by-default.patch
 
 BuildRequires:  %{__perl}
 BuildRequires:  maven-local
@@ -61,6 +63,8 @@ Summary:        API documentation for %{name}
 %patch4 -p1 -b .openejb
 %patch5 -p1 -b .bundlename
 %patch6 -p1 -b .cve-2017-5645
+%patch7 -p1 -b .log4shell
+%patch8 -p1 -b .log4shell
 %pom_remove_plugin :maven-site-plugin
 
 sed -i "s|groupId>ant<|groupId>org.apache.ant<|g" pom.xml
@@ -84,6 +88,7 @@ mkdir -p tests/lib/
   ln -s `build-classpath jakarta-oro`
   ln -s `build-classpath javamail/mail`
   ln -s `build-classpath junit`
+  ln -s `build-classpath jms`
 )
 
 
@@ -165,6 +170,10 @@ fi
 
 
 %changelog
+* Wed Dec 15 2021 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:1.2.17-17
+- Fix remote code execution vulnerability
+- Resolves: CVE-2021-4104
+
 * Tue Jul 11 2017 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:1.2.17-16
 - Fix socket receiver deserialization vulnerability
 - Resolves: CVE-2017-5645
