@@ -3,7 +3,7 @@
 
 Name:           log4j
 Version:        1.2.17
-Release:        17%{?dist}
+Release:        18%{?dist}
 Epoch:          0
 Summary:        Java logging package
 BuildArch:      noarch
@@ -26,6 +26,9 @@ Patch5:         0012-Add-proper-bundle-symbolicname.patch
 Patch6:         0001-Backport-fix-for-CVE-2017-5645.patch
 Patch7:         0001-Add-test-case-for-JNDI-disablement.patch
 Patch8:         0002-Disable-JNDI-by-default.patch
+Patch9:         0001-Fix-CVE-2022-23302-JMSSink.patch
+Patch10:        0001-Fix-CVE-2022-23305-JDBCAppender.patch
+Patch11:        0001-Fix-CVE-2022-23307-Chainsaw.patch
 
 BuildRequires:  %{__perl}
 BuildRequires:  maven-local
@@ -65,6 +68,9 @@ Summary:        API documentation for %{name}
 %patch6 -p1 -b .cve-2017-5645
 %patch7 -p1 -b .log4shell
 %patch8 -p1 -b .log4shell
+%patch9 -p1 -b .jms-cve
+%patch10 -p1 -b .jdbc-cve
+%patch11 -p1 -b .chainsaw-cve
 %pom_remove_plugin :maven-site-plugin
 
 sed -i "s|groupId>ant<|groupId>org.apache.ant<|g" pom.xml
@@ -170,6 +176,12 @@ fi
 
 
 %changelog
+* Wed Feb 02 2022 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:1.2.17-18
+- Fix Unsafe deserialization flaw in Chainsaw log viewer
+- Fix SQL injection when application is configured to use JDBCAppender
+- Fix remote code execution when application is configured to use JMSSink
+- Resolves: CVE-2022-23307, CVE-2022-23305, CVE-2022-23302
+
 * Wed Dec 15 2021 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:1.2.17-17
 - Fix remote code execution vulnerability
 - Resolves: CVE-2021-4104
